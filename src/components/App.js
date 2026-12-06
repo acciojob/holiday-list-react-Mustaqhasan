@@ -32,10 +32,19 @@ const App = () => {
     { name: 'Mount Abu', country: 'India' },
     { name: 'Tirupati', country: 'India' },
     ]
-    
+    let myList=cityList.filter((item)=>item.country=="India")
+    console.log(myList)
   return (
     <div id="main">
-               {/* Do not remove the main div */}
+               <ol>
+                {
+                  myList.map((item,i)=>{
+                    return (
+                      <li key={`location${i+1}`}>{item.name}</li>
+                    )
+                  })
+                }
+               </ol>
     </div>
   )
 }
